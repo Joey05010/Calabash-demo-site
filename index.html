@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calabash Restaurant & Lodge | The Soul of Swaziland</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --forest-dark: #061a12;
+            --forest-light: #0d2b1f;
+            --gold: #d4af37;
+            --gold-glow: rgba(212, 175, 55, 0.2);
+            --soft-white: #f5f5f0;
+        }
+
+        body {
+            background-color: var(--forest-dark);
+            color: var(--soft-white);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .glass {
+            background: rgba(13, 43, 31, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .gold-border {
+            border: 1px solid var(--gold);
+        }
+
+        .text-gold { color: var(--gold); }
+        .bg-gold { background-color: var(--gold); }
+
+        .btn-premium {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 1px solid var(--gold);
+        }
+
+        .btn-premium:hover {
+            box-shadow: 0 0 20px var(--gold-glow);
+            background: var(--gold);
+            color: var(--forest-dark);
+        }
+
+        .marquee {
+            display: flex;
+            overflow: hidden;
+            user-select: none;
+            gap: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 1.5rem 0;
+        }
+
+        .marquee-content {
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-around;
+            min-width: 100%;
+            gap: 2rem;
+            animation: scroll 30s linear infinite;
+        }
+
+        @keyframes scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-100%); }
+        }
+
+        .hero-gradient {
+            background: linear-gradient(0deg, var(--forest-dark) 0%, rgba(6, 26, 18, 0) 100%);
+        }
+
+        .room-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .room-card img {
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--forest-dark); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .active .accordion-content {
+            max-height: 200px;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--gold) !important;
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        /* Fix contrast for select dropdown and its options */
+        select {
+            color: var(--forest-dark) !important;
+            background-color: var(--soft-white) !important;
+        }
+        
+        select option {
+            background-color: white !important;
+            color: var(--forest-dark) !important;
+        }
+
+        /* Placeholder state for select */
+        select:invalid {
+            color: #6b7280 !important;
+        }
+
+        /* Style for custom asset icons */
+        .asset-icon {
+            width: 32px;
+            height: 32px;
+            transition: filter 0.5s ease;
+            filter: brightness(0) saturate(100%) invert(86%) sepia(21%) saturate(1682%) hue-rotate(357deg) brightness(91%) contrast(87%); /* Tailwind Gold color filter */
+        }
+       
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 glass py-4 px-6 md:px-12 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-forest-dark font-bold">C</div>
+            <span class="text-xl font-bold tracking-widest uppercase text-gold">Calabash</span>
+        </div>
+        
+        <div class="hidden md:flex gap-8 text-sm font-semibold tracking-widest uppercase">
+            <a href="#experience" class="hover:text-gold transition-colors">Experience</a>
+            <a href="#menu" class="hover:text-gold transition-colors">Menu</a>
+            <a href="#rooms" class="hover:text-gold transition-colors">Rooms</a>
+        </div>
+
+        <a href="#contact-section" class="btn-premium px-6 py-2 text-xs uppercase font-bold tracking-widest inline-block text-center">
+            Contact Us
+        </a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="assets/Calabash entrance.webp" 
+                 alt="Luxury Lodge Background" 
+                 class="w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl">
+            <span class="block text-gold uppercase tracking-[0.3em] mb-4 opacity-0 hero-fade">The Spirit of the Valley</span>
+            <h1 class="text-5xl md:text-8xl mb-8 leading-tight opacity-0 hero-fade">Welcome to <br><i class="serif italic">Calabash</i></h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl mx-auto opacity-0 hero-fade">
+                Indulge in the Soul of Swaziland. A sanctuary where artisan German-Swazi cuisine meets the tranquil heart of the Ezulwini Valley.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center opacity-0 hero-fade">
+                <a href="#rooms" class="btn-premium bg-gold text-forest-dark px-10 py-4 font-bold uppercase tracking-widest">Book Your Stay</a>
+                <a href="#menu" class="border border-white/20 hover:border-gold px-10 py-4 font-bold uppercase tracking-widest transition-all">Reserve a Table</a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+            <i data-lucide="chevron-down" class="w-6 h-6"></i>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee">
+        <div class="marquee-content text-gold/40 text-xs font-bold uppercase tracking-[0.5em]">
+            <span>Award Winning Buffet</span>
+            <span>Est. 1976</span>
+            <span>Premier Garden Retreat</span>
+            <span>Artisan German-Swazi Cuisine</span>
+            <span>Luxury Sanctuary</span>
+            <span>Award Winning Buffet</span>
+            <span>Est. 1970</span>
+            <span>Premier Garden Retreat</span>
+            <span>Artisan German-Swazi Cuisine</span>
+            <span>Luxury Sanctuary</span>
+        </div>
+    </div>
+
+    <!-- The Calabash Craft -->
+    <section id="experience" class="py-24 px-6 md:px-12 bg-forest-light">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-12">
+            <!-- Icon 1: Authentic Flavors -->
+            <div class="text-center group reveal">
+                <div class="mb-6 inline-block p-4 rounded-full bg-forest-dark group-hover:bg-gold transition-colors duration-500">
+                    <!-- Custom SVG Asset Placeholder -->
+                    <img src="assets/flavors-icon.svg" alt="Flavors Icon" class="asset-icon" onerror="this.src='https://api.iconify.design/lucide:utensils-crossed.svg?color=%23d4af37'">
+                </div>
+                <h3 class="text-2xl mb-4">Authentic Flavors</h3>
+                <p class="text-gray-400 leading-relaxed">Experience the artisan quality of our signature German specialties and the Kingdom's most famous buffet.</p>
+            </div>
+            <!-- Icon 2: Serene Sanctuary -->
+            <div class="text-center group reveal">
+                <div class="mb-6 inline-block p-4 rounded-full bg-forest-dark group-hover:bg-gold transition-colors duration-500">
+                    <!-- Custom SVG Asset Placeholder -->
+                    <img src="assets/sanctuary-icon.svg" alt="Sanctuary Icon" class="asset-icon" onerror="this.src='https://api.iconify.design/lucide:palmtree.svg?color=%23d4af37'">
+                </div>
+                <h3 class="text-2xl mb-4">Serene Sanctuary</h3>
+                <p class="text-gray-400 leading-relaxed">Retreat to lush, vibrant gardens where the only sound is the whisper of the Ezulwini breeze.</p>
+            </div>
+            <!-- Icon 3: Ezulwini Heritage -->
+            <div class="text-center group reveal">
+                <div class="mb-6 inline-block p-4 rounded-full bg-forest-dark group-hover:bg-gold transition-colors duration-500">
+                    <!-- Custom SVG Asset Placeholder -->
+                    <img src="assets/heritage-icon.svg" alt="Heritage Icon" class="asset-icon" onerror="this.src='https://api.iconify.design/lucide:mountain.svg?color=%23d4af37'">
+                </div>
+                <h3 class="text-2xl mb-4">Ezulwini Heritage</h3>
+                <p class="text-gray-400 leading-relaxed">A cornerstone of Eswatini hospitality for decades, located in the majestic Valley of Heaven.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="py-24 px-6 md:px-12 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative reveal-left">
+                <div class="absolute -top-10 -left-10 w-40 h-40 border-t border-l border-gold/30"></div>
+                <img src="assets/2024-09-09.webp" 
+                     alt="Lodge Exterior" class="rounded-sm relative z-10 grayscale hover:grayscale-0 transition-all duration-700">
+            </div>
+            <div class="reveal-right">
+                <span class="text-gold uppercase tracking-widest text-sm mb-4 block">A Legacy of Excellence</span>
+                <h2 class="text-4xl md:text-5xl mb-6">A Heritage of <br><i class="serif italic">Warmth & Wonder</i></h2>
+                <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                    For decades, Calabash has stood as a sanctuary of refinement in Ezulwini. What began as a passionate pursuit of culinary excellence has evolved into the Kingdom’s premier boutique destination. Here, we blend the hearty traditions of German hospitality with the soul-deep warmth of Eswatini heritage.
+                </p>
+                <div class="flex gap-8 border-t border-white/10 pt-8">
+                    <div>
+                        <div class="text-gold text-2xl font-bold">50+</div>
+                        <div class="text-xs uppercase tracking-widest opacity-50">Years of Service</div>
+                    </div>
+                    <div>
+                        <div class="text-gold text-2xl font-bold">5★</div>
+                        <div class="text-xs uppercase tracking-widest opacity-50">TripAdvisor Rated</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Showcase -->
+    <section id="menu" class="py-24 bg-forest-light px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl mb-4">The Artisan <i class="serif italic">Kitchen</i></h2>
+                <p class="text-gray-400">Award-winning flavors of the Kingdom, sourced locally and prepared with precision.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Menu Card -->
+                <div class="glass p-8 group hover:border-gold transition-all duration-500 reveal">
+                    <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&q=80&w=800" alt="Buffet" class="w-full h-48 object-cover mb-6 rounded-sm">
+                    <h3 class="text-xl mb-2 text-gold">The Famous Buffet</h3>
+                    <p class="text-gray-400 text-sm mb-6">A curated selection of over 40 dishes, from traditional stews to German roasts.</p>
+                    <button class="text-xs font-bold uppercase tracking-widest border-b border-gold pb-1">View Details</button>
+                </div>
+                <!-- Menu Card -->
+                <div class="glass p-8 group hover:border-gold transition-all duration-500 reveal">
+                    <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&q=80&w=800" alt="Steak" class="w-full h-48 object-cover mb-6 rounded-sm">
+                    <h3 class="text-xl mb-2 text-gold">Signature Steaks</h3>
+                    <p class="text-gray-400 text-sm mb-6">Eswatini’s finest grass-fed beef, aged to perfection and grilled over open flame.</p>
+                    <button class="text-xs font-bold uppercase tracking-widest border-b border-gold pb-1">View Details</button>
+                </div>
+                <!-- Menu Card -->
+                <div class="glass p-8 group hover:border-gold transition-all duration-500 reveal">
+                    <img src="https://images.unsplash.com/photo-1514361892635-6b07e31e75f9?auto=format&fit=crop&q=80&w=800" alt="German Specialties" class="w-full h-48 object-cover mb-6 rounded-sm">
+                    <h3 class="text-xl mb-2 text-gold">German Specialties</h3>
+                    <p class="text-gray-400 text-sm mb-6">Authentic Schnitzel, Bratwurst, and artisanal breads from our heritage recipes.</p>
+                    <button class="text-xs font-bold uppercase tracking-widest border-b border-gold pb-1">View Details</button>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="btn-premium px-12 py-4 uppercase font-bold tracking-widest text-sm">Explore Full Menu</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms/Sanctuary -->
+    <section id="rooms" class="py-24 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+            <div class="max-w-xl reveal-left">
+                <h2 class="text-4xl md:text-5xl mb-6">Uninterrupted Sleep <br><i class="serif italic">in the Heart of the Valley</i></h2>
+                <p class="text-gray-400">Our lodge rooms are designed for total tranquility, featuring private garden views and bespoke furnishings.</p>
+            </div>
+            <div class="reveal-right">
+                <span class="text-gold font-semibold italic text-lg block mb-2">Limited Weekend Availability</span>
+                <button class="btn-premium px-10 py-4 uppercase font-bold text-sm tracking-widest">Check Dates</button>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="room-card relative overflow-hidden group h-[500px] reveal">
+                <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-forest-dark to-transparent opacity-80"></div>
+                <div class="absolute bottom-0 p-8">
+                    <h4 class="text-xl mb-2">Garden Suite</h4>
+                    <p class="text-sm text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity duration-500">Private veranda with mountain views.</p>
+                </div>
+            </div>
+            <div class="room-card relative overflow-hidden group h-[500px] reveal" style="transition-delay: 0.1s;">
+                <img src="assets/room 1.png" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-forest-dark to-transparent opacity-80"></div>
+                <div class="absolute bottom-0 p-8">
+                    <h4 class="text-xl mb-2">Executive Wing</h4>
+                    <p class="text-sm text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity duration-500">Luxury reimagined for the modern traveler.</p>
+                </div>
+            </div>
+            <div class="room-card relative overflow-hidden group h-[500px] reveal" style="transition-delay: 0.2s;">
+                <img src="assets/room 2.png" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-forest-dark to-transparent opacity-80"></div>
+                <div class="absolute bottom-0 p-8">
+                    <h4 class="text-xl mb-2">Heritage Loft</h4>
+                    <p class="text-sm text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity duration-500">Classic design meet authentic comfort.</p>
+                </div>
+            </div>
+            <div class="room-card relative overflow-hidden group h-[500px] reveal" style="transition-delay: 0.3s;">
+                <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-forest-dark to-transparent opacity-80"></div>
+                <div class="absolute bottom-0 p-8">
+                    <h4 class="text-xl mb-2">The Sanctuary</h4>
+                    <p class="text-sm text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity duration-500">Our most secluded, premium villa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Slider -->
+    <section class="py-24 bg-forest-light px-6">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <div class="flex justify-center gap-1 mb-8">
+                <img src="assets/star.svg" alt="Star Icon" class="w-6 h-6">
+                <img src="assets/star.svg" alt="Star Icon" class="w-6 h-6">
+                <img src="assets/star.svg" alt="Star Icon" class="w-6 h-6">
+                <img src="assets/star.svg" alt="Star Icon" class="w-6 h-6">
+                <img src="assets/star.svg" alt="Star Icon" class="w-6 h-6">
+            </div>
+            <h3 class="text-3xl md:text-4xl serif italic mb-8">"Calabash Restaurant in Swaziland truly blew us away. The food was incredible, beautifully prepared, and full of flavour. Mr Lucas’s service was exceptional attentive, friendly, and professional."</h3>
+            <p class="text-gold font-bold uppercase tracking-widest text-sm">— Serene Tortoise</p>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-24 px-6 md:px-12">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-4xl text-center mb-16">Guest <i class="serif italic">Information</i></h2>
+            
+            <div class="space-y-4">
+                <div class="accordion-item border-b border-white/10 pb-4 cursor-pointer">
+                    <div class="flex justify-between items-center py-4 text-lg font-semibold">
+                        <span>Check-in & Check-out Times</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-gold"></i>
+                    </div>
+                    <div class="accordion-content text-gray-400">
+                        Check-in begins at 2:00 PM. Check-out is by 10:30 AM. Early check-in or late check-out can be arranged subject to availability.
+                    </div>
+                </div>
+                <div class="accordion-item border-b border-white/10 pb-4 cursor-pointer">
+                    <div class="flex justify-between items-center py-4 text-lg font-semibold">
+                        <span>Dietary Accommodations</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-gold"></i>
+                    </div>
+                    <div class="accordion-content text-gray-400">
+                        Our kitchen is happy to accommodate vegetarian, vegan, and gluten-free dietary requirements. Please inform us at the time of booking.
+                    </div>
+                </div>
+                <div class="accordion-item border-b border-white/10 pb-4 cursor-pointer">
+                    <div class="flex justify-between items-center py-4 text-lg font-semibold">
+                        <span>Event & Wedding Hosting</span>
+                        <i data-lucide="plus" class="w-5 h-5 text-gold"></i>
+                    </div>
+                    <div class="accordion-content text-gray-400">
+                        Yes, our gardens and restaurant are available for private events, corporate retreats, and boutique weddings. Contact our events coordinator for a custom proposal.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-32 relative overflow-hidden text-center px-6">
+        <img src="assets/indoor.webp" class="absolute inset-0 w-full h-full object-cover opacity-20">
+        <div class="relative z-10 max-w-2xl mx-auto">
+            <h2 class="text-5xl md:text-7xl mb-8">Escape the <br><i class="serif italic">Ordinary</i></h2>
+            <p class="text-lg text-gray-300 mb-10">Reserve your table for sunset or your room for the weekend.</p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#contact-section" class="btn-premium px-12 py-4 text-sm font-bold uppercase tracking-widest inline-block">Contact Our Team</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact-section" class="py-24 px-6 md:px-12 bg-forest-dark border-t border-white/5">
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16">
+            <div class="reveal-left">
+                <h2 class="text-4xl md:text-5xl mb-6">Begin Your <br><i class="serif italic">Journey</i></h2>
+                <p class="text-gray-400 mb-8 leading-relaxed">
+                    Whether you're planning a romantic dinner, a corporate retreat, or a long-overdue weekend escape, our team is here to orchestrate your perfect stay.
+                </p>
+                <div class="space-y-6">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center text-gold">
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest">Phone</p>
+                            <p class="text-sm">+268 7602 2848</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center text-gold">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest">Email</p>
+                            <p class="text-sm">info@calabash.co.sz</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="reveal-right">
+                <form id="contact-form" class="space-y-6">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-xs uppercase tracking-widest text-gray-500">First Name</label>
+                            <input type="text" required class="w-full bg-soft-white border border-white/10 px-4 py-3 text-sm text-forest-dark transition-all outline-none" placeholder="John">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-xs uppercase tracking-widest text-gray-500">Last Name</label>
+                            <input type="text" required class="w-full bg-soft-white border border-white/10 px-4 py-3 text-sm text-forest-dark transition-all outline-none" placeholder="Doe">
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs uppercase tracking-widest text-gray-500">Email Address</label>
+                        <input type="email" required class="w-full bg-soft-white border border-white/10 px-4 py-3 text-sm text-forest-dark transition-all outline-none" placeholder="john@example.com">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs uppercase tracking-widest text-gray-500">How can we help?</label>
+                        <div class="relative">
+                            <select required class="w-full bg-soft-white border border-white/10 px-4 py-3 text-sm transition-all outline-none appearance-none cursor-pointer">
+                                <option value="" disabled selected>Select an option</option>
+                                <option value="stay">Book a stay</option>
+                                <option value="reservation">Make a reservation</option>
+                                <option value="enquire">Enquire</option>
+                            </select>
+                            <div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gold">
+                                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs uppercase tracking-widest text-gray-500">Message</label>
+                        <textarea rows="4" class="w-full bg-soft-white border border-white/10 px-4 py-3 text-sm text-forest-dark transition-all outline-none resize-none" placeholder="Share any specific details..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-premium w-full py-4 uppercase font-bold tracking-widest text-sm bg-gold text-forest-dark">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-forest-light py-20 px-6 md:px-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12">
+            <div class="col-span-2">
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-forest-dark font-bold">C</div>
+                    <span class="text-xl font-bold tracking-widest uppercase text-gold">Calabash</span>
+                </div>
+                <p class="text-gray-400 max-w-sm mb-8">A premier culinary destination and tranquil garden retreat in Ezulwini, Eswatini. Experience the art of African luxury.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="p-2 border border-gold/20 hover:border-gold transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                    <a href="#" class="p-2 border border-gold/20 hover:border-gold transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                    <a href="#" class="p-2 border border-gold/20 hover:border-gold transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="text-gold uppercase tracking-widest text-sm mb-6 font-bold">Contact</h4>
+                <ul class="space-y-4 text-gray-400 text-sm">
+                    <li>23 Nyonyane Road, Ezulwini, Eswatini</li>
+                    <li>+268 7602 2848</li>
+                    <li>info@calabash.co.sz</li>
+                </ul>
+            </div>
+
+           
+        </div>
+        <div class="max-w-7xl mx-auto border-t border-white/5 mt-20 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 gap-4">
+            <p>&copy; 2024 Calabash Restaurant & Lodge. All rights reserved.</p>
+            <div class="flex gap-8">
+                <a href="#" class="hover:text-gold transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-gold transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // GSAP Animations setup
+        gsap.registerPlugin(ScrollTrigger);
+
+        window.onload = function() {
+            // Initialize Lucide Icons after the library is fully loaded
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            // Hero Animations
+            gsap.to('.hero-fade', {
+                opacity: 1,
+                y: 0,
+                duration: 1.2,
+                stagger: 0.2,
+                ease: "power4.out"
+            });
+
+            // Scroll Reveals
+            gsap.utils.toArray('.reveal').forEach(el => {
+                gsap.from(el, {
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%",
+                        toggleActions: "play none none reverse"
+                    },
+                    opacity: 0,
+                    y: 50,
+                    duration: 1,
+                    ease: "power3.out"
+                });
+            });
+
+            gsap.utils.toArray('.reveal-left').forEach(el => {
+                gsap.from(el, {
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%",
+                    },
+                    opacity: 0,
+                    x: -100,
+                    duration: 1.2,
+                    ease: "power3.out"
+                });
+            });
+
+            gsap.utils.toArray('.reveal-right').forEach(el => {
+                gsap.from(el, {
+                    scrollTrigger: {
+                        trigger: el,
+                        start: "top 85%",
+                    },
+                    opacity: 0,
+                    x: 100,
+                    duration: 1.2,
+                    ease: "power3.out"
+                });
+            });
+
+            // FAQ Accordion
+            document.querySelectorAll('.accordion-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    
+                    // Close others
+                    document.querySelectorAll('.accordion-item').forEach(otherItem => {
+                        otherItem.classList.remove('active');
+                        const icon = otherItem.querySelector('i');
+                        if (icon) icon.setAttribute('data-lucide', 'plus');
+                    });
+
+                    if (!isActive) {
+                        item.classList.add('active');
+                        const icon = item.querySelector('i');
+                        if (icon) icon.setAttribute('data-lucide', 'minus');
+                    }
+                    
+                    if (typeof lucide !== 'undefined') lucide.createIcons();
+                });
+            });
+
+            // Form Submit Simulation
+            document.getElementById('contact-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = e.target.querySelector('button');
+                const originalText = btn.innerText;
+                btn.innerText = "Sending...";
+                btn.disabled = true;
+                
+                setTimeout(() => {
+                    btn.innerText = "Message Sent Successfully";
+                    btn.style.backgroundColor = "#10b981"; // green
+                    btn.style.color = "white";
+                    e.target.reset();
+                }, 1500);
+            });
+
+            // Smooth Scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        };
+    </script>
+</body>
+</html>
